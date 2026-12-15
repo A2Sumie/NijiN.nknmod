@@ -82,7 +82,7 @@ Press **`DISP + i`** in normal shooting mode to toggle the 7-tab on-screen overl
    - If the card is **GPT**, click **`1. GPT -> MBR + Set 0x80 (Enable SAPP)`** (lossless; all files stay intact).
    - If the card is already **Pure MBR** with flag `0x00`, click **`2. Set 0x80 Flag (MBR Only)`**.
 3. **Boot headless SAPP**: Eject the card safely, insert into **Z 8 CFexpress Slot 1**, hold **`ISO + AF-ON + Shutter Full`** for ~2 seconds while switching power **ON**, and release once the card-access LED blinks (`1 blink + 2 blinks`). The screen stays dark throughout.
-4. **Wait for backup + patch (~30–60 s)**:
+4. **Wait for backup + patch (~120–300 s)**:
    - SAPP streams full **128 MB `NOR_FULL.BIN`**, **`NAND_PHY.BIN`**, and **`NAND_LOG.BIN`** into `NKNDUMP\DUMP0001\`.
    - Only after backup finishes with zero errors does SAPP run a 4 KiB canary check at `0x1C0000`, write `ML_STUB.BIN` into Cave #0 (`0x196000`), and patch the single call word at `0xD6AFB8`.
    - On completion, SAPP renames `NKNBKP.TXT`, `NKNREC.TXT`, and `SAPPLED.BIN` to `*.DON`, writes `NKNINST.LOG`, blinks **3 slow pulses**, and triggers a clean PG12 reboot directly into stock Z 8 + `NKNMOD.BIN`.

@@ -7,7 +7,7 @@
 > **Author, Community & Support / 作者、交流群与支持**
 > - **Author / 作者**: A2Sumie · Bilibili [`@共星`](https://space.bilibili.com/3546931909364051) · [`@格子A2Si_苏和郡`](https://space.bilibili.com/2127237409) · X [`@kA2Sumie`](https://x.com/kA2Sumie) · Xiaohongshu `kA2Sumie`
 > - **QQ Groups / 交流群**: `161717573` · `1108781835`
-> - **Support / 支持本项目**: Follow [`@227_Official`](https://space.bilibili.com/3546378326248411) · [`@sally_amaki`](https://x.com/sally_amaki) · [`@sallyamakiofficial`](https://www.youtube.com/@sallyamakiofficial) · [`@227SMEJ`](https://x.com/227SMEJ) and [★ Star on GitHub](https://github.com/A2Sumie/NijiN.nknmod) — *Your goodwill is the greatest support / 您的一点心意就是最好的支持.*
+> - **Support / 支持本项目**: Follow [`@227SMEJ`](https://x.com/227SMEJ) · [`@sally_amaki`](https://x.com/sally_amaki) · [`@sallyamakiofficial`](https://www.youtube.com/@sallyamakiofficial) · [`@227_Official`](https://space.bilibili.com/3546378326248411) and [★ Star on GitHub](https://github.com/A2Sumie/NijiN.nknmod) — *Your goodwill is the greatest support / 您的一点心意就是最好的支持.*
 
 **Pre-Release Download: [`v0.1.0-pre.261215E` (Nikon Z 8 v3.12 All-in-One Card Bundle + Windows Card Tool)](https://github.com/A2Sumie/NijiN.nknmod/releases/tag/v0.1.0-pre.261215E)**
 

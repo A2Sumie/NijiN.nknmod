@@ -96,7 +96,7 @@ Press **`DISP + i`** in normal shooting mode to toggle the 7-tab on-screen overl
 | Card-Access LED Pattern | Meaning |
 |---|---|
 | 1 quick blink + 2 quick blinks | SAPP booted; starting card backup pipeline in ~2 s |
-| Steady toggling (30–60 s) | Backing up full `NOR_FULL.BIN` + `NAND_PHY.BIN` + `NAND_LOG.BIN` |
+| Steady toggling (120–300 s) | Backing up full `NOR_FULL.BIN` + `NAND_PHY.BIN` + `NAND_LOG.BIN` |
 | Solid ON (~1 s) | Backup succeeded; running 4 KiB canary check and patching `ML_STUB.BIN` |
 | 3 slow blinks, then OFF | All succeeded; triggers disarmed (`*.DON`) and clean PG12 reboot/power-off |
 | 6 rapid blinks × 3 bursts | **Backup failed — SNOR untouched.** Check `NKNINST.LOG` on card root (most common cause: < 500 MB free space) |

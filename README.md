@@ -22,7 +22,7 @@
 > - **SAPP**: Using CFe-2230 adapters for SAPP patching may $\color{#A51D2D}{\underline{\textbf{BRICK}}}$ your device. Use a native CFexpress Type B memory card only.  
 >   *使用 CFe-2230 转接卡套进行 SAPP 刷写可能导致设备变砖，请务必使用原装 CFexpress Type B 储存卡。*
 > - **Firmware Target**: **Nikon Z 8 official firmware `C:3.12` ONLY.** `3.11`, `3.11`-based mods, and unofficial `"4.XX"` firmware will **NOT** work and **will** $\color{#A51D2D}{\underline{\textbf{BRICK}}}$ your device.  
->   *仅限尼康 Z 8 官方 `C:3.12` 固件使用；`3.11`、基于 `3.11` 的修改版及非官方 `"4.XX"` 固件均无法工作且必然变砖。*
+>   *仅限尼康 Z 8 官方 `C:3.12` 固件使用；`3.11`、基于 `3.11` 的修改版及非官方 `"4.XX"` 固件均无法工作且会变砖。*
 
 > [!WARNING]
 > **Disclaimer (AS-IS) / 免责声明**

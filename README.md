@@ -84,9 +84,9 @@ Press **`DISP + i`** in normal shooting mode to toggle the 7-tab on-screen overl
    - SAPP streams full **128 MB `NOR_FULL.BIN`**, **`NAND_PHY.BIN`**, and **`NAND_LOG.BIN`** into `NKNDUMP\DUMP0001\`.
    - Only after backup finishes with zero errors does SAPP run a 4 KiB canary check at `0x1C0000`, write `ML_STUB.BIN` into Cave #0 (`0x196000`), and patch the single call word at `0xD6AFB8`.
    - On completion, SAPP renames `NKNBKP.TXT`, `NKNREC.TXT`, and `SAPPLED.BIN` to `*.DON`, writes `NKNINST.LOG`, blinks **3 slow pulses**, and triggers a clean PG12 reboot directly into stock Z 8 + `NKNMOD.BIN`.
-5. **Save your backup & restore card partition table**:
+5. **Save your backup (and optionally restore card partition table)**:
    - Insert the card back into Windows and **copy `NKNDUMP\DUMP0001\` to permanent PC storage** (this is your unbrick golden backup).
-   - Run `windows\z8-card-tool.exe` and click **`3. Clear 0x80 Flag (Normal Boot)`** or **`4. MBR -> GPT (Restore Stock GPT)`** (both lossless).
+   - *(Optional)* Run `windows\z8-card-tool.exe` and click **`3. Clear 0x80 Flag (Normal Boot)`** or **`4. MBR -> GPT (Restore Stock GPT)`** (both lossless; `SAPPLED.BIN` is already auto-parked as `SAPPLED.DON`, so normal boot works either way).
 6. **Verify**: Insert the card into Z 8, power on normally, and press **`DISP + i`** to open the NKNMOD OSD.
 
 ### Headless SAPP LED Status Reference

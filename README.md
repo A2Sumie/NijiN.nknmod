@@ -9,7 +9,7 @@
 > - **QQ Groups / 交流群**: `161717573` · `1108781835`
 > - **Support / 支持本项目**: Follow [`@227SMEJ`](https://x.com/227SMEJ) · [`@sally_amaki`](https://x.com/sally_amaki) · [`@sallyamakiofficial`](https://www.youtube.com/@sallyamakiofficial) · [`@227_Official`](https://space.bilibili.com/3546378326248411) and [★ Star on GitHub](https://github.com/A2Sumie/NijiN.nknmod) — *Your goodwill is the greatest support / 您的一点心意就是最好的支持.*
 
-**Pre-Release Download: [`v0.1.0-pre.261215F` (Nikon Z 8 v3.12 All-in-One Card Bundle + Windows Card Tool)](https://github.com/A2Sumie/NijiN.nknmod/releases/tag/v0.1.0-pre.261215F)**
+**Pre-Release Download: [`v0.1.0-pre.261215G` (Nikon Z 8 v3.12 All-in-One Card Bundle + Windows Card Tool)](https://github.com/A2Sumie/NijiN.nknmod/releases/tag/v0.1.0-pre.261215G)**
 
 **Source Code coming soon...**  
 *(Check [LICENSE](LICENSE) (Apache-2.0) and feel free to RE)*
@@ -36,13 +36,13 @@
 
 External runtime extension (`NKNMOD.BIN`), charging-safe Cave #0 loader stub (`ML_STUB.BIN`), headless LED-only backup-then-patch SAPP (`SAPPLED.BIN`), and standalone Windows card-partition utility (`z8-card-tool.exe`) for **Nikon Z 8 official firmware `C:3.12`**.
 
-## Package Contents (`v0.1.0-pre.261215F`)
+## Package Contents (`v0.1.0-pre.261215G`)
 
-Download **`NijiN-nknmod-Z8-3.12-261215F-prerelease.zip`** from the [Pre-Release page](https://github.com/A2Sumie/NijiN.nknmod/releases/tag/v0.1.0-pre.261215F).
+Download **`NijiN-nknmod-Z8-3.12-261215G-prerelease.zip`** from the [Pre-Release page](https://github.com/A2Sumie/NijiN.nknmod/releases/tag/v0.1.0-pre.261215G).
 
 | Path in Archive | Role |
 |---|---|
-| `card_root/SAPPLED.BIN` | Headless LED-only Z 8 SAPP (`z8-led build 261215F`). Keeps screen dark; backs up full NOR + NAND first (hardware `CRC32X` + 64 KiB NVMe bursts), then patches `ML_STUB.BIN`, auto-disarms triggers, and shuts down cleanly via PG12. |
+| `card_root/SAPPLED.BIN` | Headless LED-only Z 8 SAPP (`z8-led build 261215G`). Keeps screen dark; backs up full NOR + NAND first (real-hardware verified ~174 s on Z 8 CFexpress with hardware `CRC32X` + 64 KiB NVMe bursts), then patches `ML_STUB.BIN`, auto-disarms triggers, and reboots cleanly via PG12. |
 | `card_root/ML_STUB.BIN` | 2,412 B Cave #0 charging-safe resident loader (`0x40196000`). Exits immediately on USB-C power-off charging (`MAIN_ON == 0`); holding `MENU` at power-on bypasses all mods cleanly. |
 | `card_root/NKNBKP.TXT` | One-shot full NOR (128 MB) + physical/logical NAND backup trigger (`SCOPE=ALL`). Auto-renames to `NKNBKP.DON` on success. |
 | `card_root/NKNREC.TXT` | One-shot `ML_STUB.BIN` installer manifest with SHA-256 verification. Runs only after full backup succeeds; auto-renames to `NKNREC.DON`. |
@@ -82,7 +82,7 @@ Press **`DISP + i`** in normal shooting mode to toggle the 7-tab on-screen overl
    - If the card is **GPT**, click **`1. GPT -> MBR + Set 0x80 (Enable SAPP)`** (lossless; all files stay intact).
    - If the card is already **Pure MBR** with flag `0x00`, click **`2. Set 0x80 Flag (MBR Only)`**.
 3. **Boot headless SAPP**: Eject the card safely, insert into **Z 8 CFexpress Slot 1**, hold **`ISO + AF-ON + Shutter Full`** for ~2 seconds while switching power **ON**, and release once the card-access LED blinks (`1 blink + 2 blinks`). The screen stays dark throughout.
-4. **Wait for backup + patch (~30–90 s)**:
+4. **Wait for backup + patch (~2.5–4 min, measured ~174 s on Z 8 CFexpress)**:
    - SAPP streams full **128 MB `NOR_FULL.BIN`**, **`NAND_PHY.BIN`**, and **`NAND_LOG.BIN`** into `NKNDUMP\DUMP0001\`.
    - Only after backup finishes with zero errors does SAPP run a 4 KiB canary check at `0x1C0000`, write `ML_STUB.BIN` into Cave #0 (`0x196000`), and patch the single call word at `0xD6AFB8`.
    - On completion, SAPP renames `NKNBKP.TXT`, `NKNREC.TXT`, and `SAPPLED.BIN` to `*.DON`, writes `NKNINST.LOG`, blinks **3 slow pulses**, and triggers a clean PG12 reboot directly into stock Z 8 + `NKNMOD.BIN`.
@@ -96,7 +96,7 @@ Press **`DISP + i`** in normal shooting mode to toggle the 7-tab on-screen overl
 | Card-Access LED Pattern | Meaning |
 |---|---|
 | 1 quick blink + 2 quick blinks | SAPP booted; starting card backup pipeline in ~2 s |
-| Steady toggling (~30–90 s) | Backing up full `NOR_FULL.BIN` + `NAND_PHY.BIN` + `NAND_LOG.BIN` |
+| Steady toggling (~2.5–4 min) | Backing up full `NOR_FULL.BIN` (~37 s) + `NAND_PHY.BIN` (~2 min) + `NAND_LOG.BIN` (~13 s) |
 | Solid ON (~1 s) | Backup succeeded; running 4 KiB canary check and patching `ML_STUB.BIN` |
 | 3 slow blinks, then reboot | All succeeded; triggers disarmed (`*.DON`) and clean PG12 reboot into Z 8 |
 | 6 rapid blinks × 3 bursts, then OFF | **Backup failed — SNOR untouched**, card safely powered down (no reboot loop). Safe to power off / pull battery and check `NKNINST.LOG` on card root (most common cause: < 500 MB free space) |
